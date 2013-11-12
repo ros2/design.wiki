@@ -1,4 +1,2 @@
-# Resources
-
-- List of Serializers: [serializers]
-- List of Transports: [transports]
+- [List of Serializers](serializers)
+- [List of Transports](transports)
