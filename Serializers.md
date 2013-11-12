@@ -1,14 +1,17 @@
 This is a list of potential serialization/marshaling libraries.
 
-# ROS 1.x
+# ROS 1.x (genmsg)
 
-asdf
+http://docs.ros.org/api/genmsg/html/
 
-# Cap'n'proto
+# Cap'n Proto
 
-asdf
+http://kentonv.github.io/capnproto/
 
 # Protobuf
 
-asdf
+https://code.google.com/p/protobuf/
 
+# Apache Thrift
+
+http://thrift.apache.org/
