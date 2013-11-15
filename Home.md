@@ -1,7 +1,7 @@
 
 White Papers:
-- [DDS Overview](DDS_Overview)
-- [Topology Discovery and Communication Negotiation](Discovery_And_Negotiation)
+- [DDS Overview](DDS-Overview)
+- [Topology Discovery and Communication Negotiation](Discovery-And-Negotiation)
 
 Resources:
 - [List of Serializers](serializers)
