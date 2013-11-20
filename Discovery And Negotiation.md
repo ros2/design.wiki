@@ -117,22 +117,22 @@ All of these capabilities together allows for complex systems which are capable 
 | Statically Configured Nodes     |             |             |             |             |             |
 |                                 |             |             |             |             |             |
 +---------------------------------+-------------+-------------+-------------+-------------+-------------+
-| Statically Configured Graph     | √           |             |             |             |             |
+| Statically Configured Graph     | X           |             |             |             |             |
 |                                 |             |             |             |             |             |
 +---------------------------------+-------------+-------------+-------------+-------------+-------------+
-| Dynamically Configured Graph    | √           | √           |             |             |             |
+| Dynamically Configured Graph    | X           | X           |             |             |             |
 | with Static Discovery           |             |             |             |             |             |
 +---------------------------------+-------------+-------------+-------------+-------------+-------------+
-| Statically Configured Graph     | √           |             | √           |             | √           |
+| Statically Configured Graph     | X           |             | X           |             | X           |
 | with Events                     |             |             |             |             |             |
 +---------------------------------+-------------+-------------+-------------+-------------+-------------+
-| Dynamically Configured Graph    | √           | √           | √           |             | √           |
+| Dynamically Configured Graph    | X           | X           | X           |             | X           |
 | with Events & Static Discovery  |             |             |             |             |             |
 +---------------------------------+-------------+-------------+-------------+-------------+-------------+
-| Dynamically Configured Graph    | √           | √           |             | √           | √           |
+| Dynamically Configured Graph    | X           | X           |             | X           | X           |
 | with Dynamic Discovery          |             |             |             |             |             |
 +---------------------------------+-------------+-------------+-------------+-------------+-------------+
-| Dynamically Configured Graph    | √           | √           | √           | √           | √           |
+| Dynamically Configured Graph    | X           | X           | X           | X           | X           |
 | with Events & Dynamic Discovery |             |             |             |             |             |
 +---------------------------------+-------------+-------------+-------------+-------------+-------------+
 ```
