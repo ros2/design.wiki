@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 # Topological Discovery and Communication Negotiation
 
 ## Problem Space
@@ -113,40 +111,15 @@ All of these capabilities together allows for complex systems which are capable 
 
 Below is a table summarizing the above mentioned use cases and what interfaces/features each of them need to be implemented. All of the systems in the table below require the basic local node API with the "connect_to" and "map_to" functions as well as basic connection introspection.
 
-<table>
-  <tr>
-    <td>System Name</td>
-      <td>Remote Node API</td><td>Node Configuration API</td><td>Data Layer Events</td><td>Dynamic Discovery</td><td>Requires Graph API</td>
-  </tr>
-  <tr>
-    <td>Statically Configured Nodes</td>
-      <td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td>
-  </tr>
-  <tr>
-    <td>Statically Configured Graph</td>
-      <td>&#x2713;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td>
-  </tr>
-  <tr>
-    <td>Dynamically Configured Graph with Static Discovery</td>
-      <td>&#x2713;</td><td>&#x2713;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td>
-  </tr>
-  <tr>
-    <td>Statically Configured Graph with Events</td>
-      <td>&#x2713;</td><td>&nbsp;</td><td>&#x2713;</td><td>&nbsp;</td><td>&#x2713;</td>
-  </tr>
-  <tr>
-    <td>Dynamically Configured Graph with Events and Static Discovery</td>
-      <td>&#x2713;</td><td>&#x2713;</td><td>&#x2713;</td><td>&nbsp;</td><td>&#x2713;</td>
-  </tr>
-  <tr>
-    <td>Dynamically Configured Graph with Dynamic Discovery</td>
-      <td>&#x2713;</td><td>&#x2713;</td><td>&nbsp;</td><td>&#x2713;</td><td>&#x2713;</td>
-  </tr>
-  <tr>
-    <td>Dynamically Configured Graph with Events and Dynamic Discovery</td>
-      <td>&#x2713;</td><td>&#x2713;</td><td>&#x2713;</td><td>&#x2713;</td><td>&#x2713;</td>
-  </tr>
-</table>
+System Name | Remote Node API | Node Configuration API | Data Layer Events | Dynamic Discovery | Requires Graph API
+--- | --- | --- | --- | --- | ---
+Statically Configured Nodes | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp;
+Statically Configured Graph | &#x2713; | &nbsp; | &nbsp; | &nbsp; | &nbsp;
+Dynamically Configured Graph with Static Discovery | &#x2713; | &#x2713; | &nbsp; | &nbsp; | &nbsp;
+Statically Configured Graph with Events | &#x2713; | &nbsp; | &#x2713; | &nbsp; | &#x2713;
+Dynamically Configured Graph with Events and Static Discovery | &#x2713; | &#x2713; | &#x2713; | &nbsp; | &#x2713;
+Dynamically Configured Graph with Dynamic Discovery | &#x2713; | &#x2713; | &nbsp; | &#x2713; | &#x2713;
+Dynamically Configured Graph with Events and Dynamic Discovery | &#x2713; | &#x2713; | &#x2713; | &#x2713; | &#x2713;
 
 ## Node Life Cycles
 
