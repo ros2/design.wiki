@@ -1,3 +1,5 @@
+~toc~
+
 # Topological Discovery and Communication Negotiation
 
 ## Problem Space
