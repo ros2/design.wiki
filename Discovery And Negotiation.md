@@ -1,4 +1,4 @@
-~toc~
+[[_TOC_]]
 
 # Topological Discovery and Communication Negotiation
 
