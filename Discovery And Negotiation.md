@@ -135,7 +135,7 @@ Life cycle state information could be provided by nodes in any above described u
 
 ## Proposed Interfaces
 
-In this section of the paper, some more details about interfaces which were eluded to in the use cases above are provided.
+In this section of the paper, some more details about interfaces which were alluded to in the use cases above are provided.
 
 Note that these interfaces are not necessarily what the end user would use, but rather they are the required interfaces which would be used to implement the desired fully featured system which the end user would use. The added benefit for clearly defining these interfaces is so that systems can be gracefully degraded or adapted for users who have different needs.
 
