@@ -9,7 +9,7 @@ These policies define the standards to which we will develop the next generation
 
 Some of the Development Policies are common to all packages.
 
-## Code Format
+## Language Versions and Code Format
 
 In order to achieve a consistent looking product we will all follow externally (if possible) defined style guidelines for each language. For other things like package layout or documentation layout we will need to come up with our own guidelines, drawing on current, popular styles in use now.
 
@@ -19,7 +19,9 @@ Also where possible, packages should check style as part of their unit tests to 
 
 ### C
 
-TBD
+We will target C99.
+
+Style Guidelines TBD.
 
 ### C++
 
@@ -93,18 +95,66 @@ Since there is not an existing CMake style guide we will define our own:
 
 TBD
 
+## Testing
+
+All packages should have some level of tests. Tests can be broken down into three main categories, System tests, Integration tests, and Unit tests. Unit tests should always be in the package which is being tested and should make use of tools like `Mock` to try and test narrow parts of the code base in constructed scenarios. Integration tests can test interactions between parts of the code or between parts of the code and the system. Like Unit tests, Integration tests should be in the package which is being tested and can add external dependencies which go beyond the normal build and run dependencies of the package, but that should be avoided if possible. Finally, System tests are designed to test end-to-end situations between packages and should be in their own packages to avoid bloating or coupling packages and to avoid circular dependencies.
+
+All packages should have some unit tests and possibly integration tests, but the degree to which they should have them is based on the package's category (described later).
+
+## Test Coverage
+
+Some packages should have a mechanism setup to capture test coverage information (if applicable to the language). Coverage tools exist for some of the languages described here including C, C++, and Python, but possibly others. When possible coverage should be measured in terms of branch coverage, as opposed to
+statement or function coverage.
+
+## Versioning
+
+We will use the Semantic Versioning guidelines for versioning:
+
+http://semver.org/
+
+Anything below version `1.0.0` is free to make changes at will and for most of our near-term development this will be the case. In general though for versions less than `1.0.0` we should increment the `minor` (as `major.minor.patch`) when we break existing API and increment `patch` for anything else.
+
+Another part of adhering to the Semantic Versioning guidelines is that every package must declare a public API. The declaration for most C and C++ packages is simple, it is any header that it installs, but it is acceptable to define a set of symbols which are considered private. When ever possible having private symbols in public headers should be avoided. For other languages like Python, a public API must be explicitly defined, so that it is clear what symbols can be relied on with respect to the versioning guidelines. The public API can also be extended to build artifacts like configuration variables, CMake config files, etc. as well as executables and command line options and output. Any elements of the public API should be clearly stated in the package's documentation. If something you are using is not explicitly listed as part of the public API in the package's documentation, then you cannot depend on it not changing between minor or patch versions.
+
+## Documentation
+
+All packages should have these documentation elements:
+
+- Description and purpose
+- Definition and description of the public API
+- Examples
+- How to build and install (should reference external tools/workflows)
+- How to build and run tests
+- How to build documentation
+- How to develop (useful for describing things like `python setup.py develop`)
+
+Each package should describe itself and its purpose or how it is used in the larger scope. The description should be written, as much as possible, assuming that the reader has stumbled onto it without previous knowledge of ROS or other related projects.
+
+Each package should define and describe its public API so that there is a reasonable expectation for users what is covered by the semantic versioning policy. Even in C and C++, where the public API can be enforced by API and ABI checking, it is a good opportunity to describe the layout of the code and the function of each part of the code.
+
+It should be easy to take any package and from that package's documentation understand how to build, run, build and run tests, and build the documentation. Obviously we should avoid repeating ourselves for common workflows, like build a package in a workspace, but the basic workflows should be either described or referenced.
+
+Finally, it should include any documentation for developers. This might include workflows for testing the code using something like `python setup.py develop`, or it might mean describing how to make use of extension points provided by you package.
+
+Examples:
+
+- capabilities: http://docs.ros.org/hydro/api/capabilities/html/
+ - This one gives an example of docs which describe the public API
+- catkin_tools: https://catkin-tools.readthedocs.org/en/latest/development/extending_the_catkin_command.html
+ - This is an example of describing an extension point for a package
+
 # Package Categories
 
-The standards will apply differently to packages depending on their categorization. The categories are meant to give some expectation as to the quality of a package and allows us to be more strict or compliant with some packages and less so with others.
+The policies will apply differently to packages depending on their categorization. The categories are meant to give some expectation as to the quality of a package and allows us to be more strict or compliant with some packages and less so with others.
 
 ## Mission Critical
 
 This category should be used for packages which are required for a reasonable ROS system in a production environment. That is to say that after you remove development tools, build tools, and introspection tools, these packages are still left over as requirements for a basic ROS system to run. However, just because you can conceive a system which does not need a particular package does not mean that it shouldn't be called 'Mission Critical', in fact the opposite is true. If we can imagine that any reasonable production scenario where a package would be used in some essential function, then that package should be considered for this category. However, packages which we consider essential to getting a robot up and running quickly, but is a generic solution to the problem should probably not start out as 'Mission Critical'.
 
-For Example, the packages which provides in-process communication, interprocess communication, generated message runtime, and component lifecycle should probably all be considered 'Mission Critical'. However, a package which provides pose estimation (like `robot_pose_ekf`) is a generic solution something that most people need, but is often replaced with a domain specific solution in production, and a package like this should probably not start out as 'Mission Critical' but may upgrade to it at a later date, if it proves to be a solution that people want to use in their products.
+For Example, the packages which provide in-process communication, interprocess communication, generated message runtime code, and component lifecycle should probably all be considered 'Mission Critical'. However, a package which provides pose estimation (like `robot_pose_ekf`) is a generic solution something that most people need, but is often replaced with a domain specific solution in production, and therefore it should probably not start out as 'Mission Critical'. However, it may upgrade to it at a later date, if it proves to be a solution that people want to use in their products.
 
 Tools, like `rostopic`, generally do not fall into this category, but are not categorically excluded. For example, it may be the case the tool which launches and verifies a ROS graph (something like `roslaunch`) may need to be considered 'Mission Critical' for use in production systems.
 
 ### Requirements
 
-TBD
+'Mission Critical'
