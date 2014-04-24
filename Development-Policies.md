@@ -1,5 +1,3 @@
-# Development Policies
-
 These policies define the standards to which we will develop the next generation ROS packages. The standards include things like:
 
 - How to format code
@@ -7,11 +5,11 @@ These policies define the standards to which we will develop the next generation
 - What artifacts a package should have (documentation, tests, CI)
 - To what degree it should have unit test coverage
 
-## Common Policies
+# Common Policies
 
 Some of the Development Policies are common to all packages.
 
-### Code Format
+## Code Format
 
 In order to achieve a consistent looking product we will all follow externally (if possible) defined style guidelines for each language. For other things like package layout or documentation layout we will need to come up with our own guidelines, drawing on current, popular styles in use now.
 
@@ -19,11 +17,11 @@ Additionally, where ever possible, developers should use integrated tools to all
 
 Also where possible, packages should check style as part of their unit tests to help with the automated detection of style issues.
 
-#### C
+### C
 
 TBD
 
-#### C++
+### C++
 
 We will target C++11, using new built-in C++11 features over Boost equivalents where ever possible.
 
@@ -53,7 +51,7 @@ And can be integrated into many existing editors:
 - emacs: http://clang.llvm.org/docs/ClangFormat.html#emacs-integration
 - sublime text: https://llvm.org/svn/llvm-project/cfe/trunk/tools/clang-format/clang-format-sublime.py
 
-#### Python
+### Python
 
 We will target Python 3 for our development with the intention of writing pure Python code in a Python 2.7 compatible way if possible.
 
@@ -75,7 +73,7 @@ Integration with editors:
 - emacs: http://kwbeam.com/emacs-for-python-i.html
 - Sublime Text: https://sublime.wbond.net/packages/SublimeLinter-flake8
 
-#### Javascript
+### Javascript
 
 We will target Javascript 1.5, which seems to provide the best balance of support in browsers and languages (node.js) and new features.
 
@@ -87,7 +85,7 @@ The above repository comes with a `jshintrc` file which allows the style to be e
 
 http://www.jshint.com/install/
 
-#### CMake
+### CMake
 
 We will target CMake 2.8.12.2 `I guess?`.
 
@@ -95,11 +93,11 @@ Since there is not an existing CMake style guide we will define our own:
 
 TBD
 
-## Package Categories
+# Package Categories
 
 The standards will apply differently to packages depending on their categorization. The categories are meant to give some expectation as to the quality of a package and allows us to be more strict or compliant with some packages and less so with others.
 
-### Mission Critical
+## Mission Critical
 
 This category should be used for packages which are required for a reasonable ROS system in a production environment. That is to say that after you remove development tools, build tools, and introspection tools, these packages are still left over as requirements for a basic ROS system to run. However, just because you can conceive a system which does not need a particular package does not mean that it shouldn't be called 'Mission Critical', in fact the opposite is true. If we can imagine that any reasonable production scenario where a package would be used in some essential function, then that package should be considered for this category. However, packages which we consider essential to getting a robot up and running quickly, but is a generic solution to the problem should probably not start out as 'Mission Critical'.
 
@@ -107,6 +105,6 @@ For Example, the packages which provides in-process communication, interprocess 
 
 Tools, like `rostopic`, generally do not fall into this category, but are not categorically excluded. For example, it may be the case the tool which launches and verifies a ROS graph (something like `roslaunch`) may need to be considered 'Mission Critical' for use in production systems.
 
-#### Requirements
+### Requirements
 
 TBD
