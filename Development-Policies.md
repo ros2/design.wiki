@@ -147,14 +147,44 @@ Examples:
 
 The policies will apply differently to packages depending on their categorization. The categories are meant to give some expectation as to the quality of a package and allows us to be more strict or compliant with some packages and less so with others.
 
-## Mission Critical
+## (Level 1)
 
-This category should be used for packages which are required for a reasonable ROS system in a production environment. That is to say that after you remove development tools, build tools, and introspection tools, these packages are still left over as requirements for a basic ROS system to run. However, just because you can conceive a system which does not need a particular package does not mean that it shouldn't be called 'Mission Critical', in fact the opposite is true. If we can imagine that any reasonable production scenario where a package would be used in some essential function, then that package should be considered for this category. However, packages which we consider essential to getting a robot up and running quickly, but is a generic solution to the problem should probably not start out as 'Mission Critical'.
+This category should be used for packages which are required for a reasonable ROS system in a production environment. That is to say that after you remove development tools, build tools, and introspection tools, these packages are still left over as requirements for a basic ROS system to run. However, just because you can conceive a system which does not need a particular package does not mean that it shouldn't be called 'Level 1', in fact the opposite is true. If we can imagine that any reasonable production scenario where a package would be used in some essential function, then that package should be considered for this category. However, packages which we consider essential to getting a robot up and running quickly, but is a generic solution to the problem should probably not start out as 'Level 1'.
 
-For Example, the packages which provide in-process communication, interprocess communication, generated message runtime code, and component lifecycle should probably all be considered 'Mission Critical'. However, a package which provides pose estimation (like `robot_pose_ekf`) is a generic solution something that most people need, but is often replaced with a domain specific solution in production, and therefore it should probably not start out as 'Mission Critical'. However, it may upgrade to it at a later date, if it proves to be a solution that people want to use in their products.
+For Example, the packages which provide in-process communication, interprocess communication, generated message runtime code, and component lifecycle should probably all be considered 'Level 1'. However, a package which provides pose estimation (like `robot_pose_ekf`) is a generic solution something that most people need, but is often replaced with a domain specific solution in production, and therefore it should probably not start out as 'Level 1'. However, it may upgrade to it at a later date, if it proves to be a solution that people want to use in their products.
 
-Tools, like `rostopic`, generally do not fall into this category, but are not categorically excluded. For example, it may be the case the tool which launches and verifies a ROS graph (something like `roslaunch`) may need to be considered 'Mission Critical' for use in production systems.
+Tools, like `rostopic`, generally do not fall into this category, but are not categorically excluded. For example, it may be the case the tool which launches and verifies a ROS graph (something like `roslaunch`) may need to be considered 'Level 1' for use in production systems.
 
-### Requirements
+### Package Requirements
 
-'Mission Critical'
+Requirements to be considered a 'Level 1' package:
+
+- Have a strictly declared public API
+- Have API documentation coverage for public symbols
+- Have 100 percent branch code coverage from unit and integration tests
+- Have system tests which cover any scenarios covered in documentation
+- Have system tests for any corner cases encountered during testing
+- Must be >= version 1.0.0
+
+### Change Control Process
+
+The change control process requires all changes, regardless of trivialness, must go through a pull request. This is to ensure a complete memoranda of changes to the code base. In order for a pull request to get merged:
+
+- Changes must be reviewed once by the proposers describing the changes to a reviewer
+- Changes must be reviewed independently by one reviewer
+- Commits must be concise and descriptive
+- All automated tests must be run in CI on all applicable platforms (Windows, versions of Linux, OS X, ARM)
+- Code coverage must stay at 100 percent
+- Any changes which require updates to documentation must be made before merging
+
+## (Level 2)
+
+These are packages which need to be solidly developed and might be used in production environments, but are not strictly required, or are commonly replaced by custom solutions. This can also include packages which are not yet up to 'Level 1' but intend to be in the future.
+
+## (Level 3)
+
+These are packages which are useful for development purposes or introspection, but are not recommended for use in embedded products or mission critical scenarios. These packages are more lax on documentation, testing, and scope of public API's in order to make development time lower or foster addition of new features.
+
+## (Level 4)
+
+These are demos, tutorials, or experiments. They don't have strict requirements, but are not excluded from having good documentation or tests. For example, this might be a tutorial package which is not intended for reuse but has excellent documentation because it serves primarily as an example to others.
