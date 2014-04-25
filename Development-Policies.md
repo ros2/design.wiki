@@ -31,6 +31,20 @@ We will use the Google C++ Style Guide, with some modifications:
 
 http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml
 
+- Access Control: drop requirement for all class members to be private and therefore require accessors
+ - rational: this is overly constraining for user API design
+ - we should prefer private members, only making them public when they are needed
+ - we should consider using accessors before choosing to allow direct member access
+ - we should have a good reason for allowing direct member access, other than because it is convenient for us
+- Exceptions are allowed
+ - rational: this is a new code base, so the legacy argument doesn't apply to us
+ - rational: for user facing API's it is more idiomatic C++ to have exceptions
+ - Exceptions in constructors and destructors should be explicitly avoided
+- No restrictions on Lambda's or `std::function` or `std::bind`
+- Boost should be avoided until absolutely required
+- We should consider avoiding Exceptions if we intend to wrap the resulting API in C
+ - rational: it will make it easier to wrap in C
+ - rational: most of our dependencies in code we intend to wrap in C do not use exceptions anyways
 - Use `/* */` comments for _documentation_ purposes and `//` style comments for notes and general comments
  - Class and Function comments should use `/* */` style comments
  - rational: `/* */` style comments are recommended for Doxygen and Sphinx in C/C++
