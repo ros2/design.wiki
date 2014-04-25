@@ -227,7 +227,7 @@ System tests are designed to test end-to-end situations between packages and sho
 
 All packages should have some unit tests and possibly integration tests, but the degree to which they should have them is based on the package's category (described later).
 
-## Test Coverage
+### Test Coverage
 
 Some packages should have a mechanism setup to capture test coverage information (if applicable to the language). Coverage tools exist for some of the languages described here including C, C++, and Python, but possibly others. When possible coverage should be measured in terms of branch coverage, as opposed to
 statement or function coverage.
