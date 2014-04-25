@@ -51,7 +51,7 @@ http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml
  - rational: mixing `/* */` and `//` is convenient for block commenting out code which contains comments
  - Descriptions of how the code works or notes within classes and functions should use `//` style comments
 - Prefer `char *c;` to `char* c;` because of this scenario `char* c, *d, *e;`
-- `?`Do not put 1 space before `public:`, `private:`, or `protected:`, it is more consistent for all indentions to be a multiple of 2
+- Do not put 1 space before `public:`, `private:`, or `protected:`, it is more consistent for all indentions to be a multiple of 2
  - rational: most editors don't like indentions which are not a multiple of the (soft) tab size
  - Use zero spaces before `public:`, `private:`, or `protected:`, or 2 spaces
  - If you use 2 spaces before, indent other class statements by 2 additional spaces
