@@ -1,9 +1,4 @@
-These policies define the standards to which we will develop the next generation ROS packages. The standards include things like:
-
-- How to format code
-- Prescribed change control process
-- What artifacts a package should have (documentation, tests, CI)
-- To what degree it should have unit test coverage
+These policies define the standards to which we will develop the next generation ROS packages.
 
 # Common Policies
 
