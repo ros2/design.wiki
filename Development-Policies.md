@@ -40,6 +40,12 @@ All of the following modifications only apply if we are not writing Python modul
  - Instead use a CamelCase version of the package name or other appropriate prefix
 - The stuff about documentation strings doesn't apply
 
+We can use the `pep7` python module for style checking:
+
+https://github.com/mike-perdide/pep7
+
+The editor integration seems slim, we may need to looking to automated checking for C in more detail.
+
 ### C++
 
 We will target C++11, using new built-in C++11 features over Boost equivalents where ever possible.
