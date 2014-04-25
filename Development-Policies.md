@@ -40,11 +40,11 @@ http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml
  - rational: this is a new code base, so the legacy argument doesn't apply to us
  - rational: for user facing API's it is more idiomatic C++ to have exceptions
  - Exceptions in constructors and destructors should be explicitly avoided
-- No restrictions on Lambda's or `std::function` or `std::bind`
-- Boost should be avoided until absolutely required
 - We should consider avoiding Exceptions if we intend to wrap the resulting API in C
  - rational: it will make it easier to wrap in C
  - rational: most of our dependencies in code we intend to wrap in C do not use exceptions anyways
+- No restrictions on Lambda's or `std::function` or `std::bind`
+- Boost should be avoided until absolutely required
 - Use `/* */` comments for _documentation_ purposes and `//` style comments for notes and general comments
  - Class and Function comments should use `/* */` style comments
  - rational: `/* */` style comments are recommended for Doxygen and Sphinx in C/C++
