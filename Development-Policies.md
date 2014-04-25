@@ -288,7 +288,7 @@ The filesystem layout of packages should follow the same conventions in order to
  - Consider putting a CI or code coverage tag in this readme
  - It can also be `.rst` or anything else that Github supports
 - `LICENSE`: A copy of the license or licenses for this package
-- 'CHANGELOG.rst': [REP-0132](http://www.ros.org/reps/rep-0132.html) compliant changelog
+- `CHANGELOG.rst`: [REP-0132](http://www.ros.org/reps/rep-0132.html) compliant changelog
 
 ### Best Practices
 
