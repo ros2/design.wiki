@@ -23,11 +23,11 @@ http://legacy.python.org/dev/peps/pep-0007/
 Some modifications and additions:
 
 - We will target C99, as we do not need to support C89 (as PEP7 recommends)
- - rational: among other things it allows us to use both `//` and `/* */` style comments
- - rational: C99 is pretty much ubiquitous now
+ - rationale: among other things it allows us to use both `//` and `/* */` style comments
+ - rationale: C99 is pretty much ubiquitous now
 - C++ style `//` comments are allowed
 - Always place literals on the left hand side of comparison operators, e.g. `0 == ret` instead of `ret == 0`
- - rational: `ret == 0` too easily turns into `ret = 0` by accident
+ - rationale: `ret == 0` too easily turns into `ret = 0` by accident
 
 All of the following modifications only apply if we are not writing Python modules:
 
@@ -50,27 +50,27 @@ We will use the Google C++ Style Guide, with some modifications:
 http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml
 
 - Access Control: drop requirement for all class members to be private and therefore require accessors
- - rational: this is overly constraining for user API design
+ - rationale: this is overly constraining for user API design
  - we should prefer private members, only making them public when they are needed
  - we should consider using accessors before choosing to allow direct member access
  - we should have a good reason for allowing direct member access, other than because it is convenient for us
 - Exceptions are allowed
- - rational: this is a new code base, so the legacy argument doesn't apply to us
- - rational: for user facing API's it is more idiomatic C++ to have exceptions
+ - rationale: this is a new code base, so the legacy argument doesn't apply to us
+ - rationale: for user facing API's it is more idiomatic C++ to have exceptions
  - Exceptions in constructors and destructors should be explicitly avoided
 - We should consider avoiding Exceptions if we intend to wrap the resulting API in C
- - rational: it will make it easier to wrap in C
- - rational: most of our dependencies in code we intend to wrap in C do not use exceptions anyways
+ - rationale: it will make it easier to wrap in C
+ - rationale: most of our dependencies in code we intend to wrap in C do not use exceptions anyways
 - No restrictions on Lambda's or `std::function` or `std::bind`
 - Boost should be avoided until absolutely required
 - Use `/* */` comments for _documentation_ purposes and `//` style comments for notes and general comments
  - Class and Function comments should use `/* */` style comments
- - rational: `/* */` style comments are recommended for Doxygen and Sphinx in C/C++
- - rational: mixing `/* */` and `//` is convenient for block commenting out code which contains comments
+ - rationale: `/* */` style comments are recommended for Doxygen and Sphinx in C/C++
+ - rationale: mixing `/* */` and `//` is convenient for block commenting out code which contains comments
  - Descriptions of how the code works or notes within classes and functions should use `//` style comments
 - Prefer `char *c;` to `char* c;` because of this scenario `char* c, *d, *e;`
 - Do not put 1 space before `public:`, `private:`, or `protected:`, it is more consistent for all indentions to be a multiple of 2
- - rational: most editors don't like indentions which are not a multiple of the (soft) tab size
+ - rationale: most editors don't like indentions which are not a multiple of the (soft) tab size
  - Use zero spaces before `public:`, `private:`, or `protected:`, or 2 spaces
  - If you use 2 spaces before, indent other class statements by 2 additional spaces
  - Prefer zero spaces, i.e. `public:`, `private:`, or `protected:` in the same column as the class
@@ -268,6 +268,31 @@ Examples:
  - This one gives an example of docs which describe the public API
 - catkin_tools: https://catkin-tools.readthedocs.org/en/latest/development/extending_the_catkin_command.html
  - This is an example of describing an extension point for a package
+
+## Package Layout
+
+The filesystem layout of packages should follow the same conventions in order to provide a consistent experience for users browsing our source code.
+
+### Prescribed Layout
+
+- `src`: contains all Python, C, and C++ code
+ - Also contains C/C++ headers which are not installed
+- `include`: contains all C and C++ headers which are installed
+ - `<package name>`: for all C and C++ installed headers they should be folder namespaced by the package name
+- `tests`: contains all automated tests and test data
+- `docs`: contains all the documentation
+- `package.xml`: as defined by REP-0141 (may be updated for prototyping)
+- `CMakeLists.txt`: Even ROS packages with only Python code will need a CMakeLists.txt
+- `README.md`: README which can be rendered on Github as a landing page for the project
+ - This can be as short or detailed as is convenient, but it should atleast link to project documentation
+ - Consider putting a CI or code coverage tag in this readme
+ - It can also be `.rst` or anything else that Github supports
+- `LICENSE`: A copy of the license or licenses for this package
+- 'CHANGELOG.rst': [REP-0132](http://www.ros.org/reps/rep-0132.html) compliant changelog
+
+### Best Practices
+
+TBD
 
 # Package Categories
 
