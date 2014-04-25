@@ -60,7 +60,6 @@ http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml
  - Prefer `set<list<string>>` (C++11 feature) to `set<list<string> >` or `set< list<string> >`
 - Use open braces for `function`, `class`, and `struct` definitions, but allow cuddle braces on `if`, `else`, `while`, `for`, etc...
  - Open braces are allowed with all blocks and encouraged if the statement before the opening brace is multiline
- - Use open braces rather than excessive indention, e.g. for distinguishing constructor code from constructor initializer lists
 
 This is OK:
 
@@ -80,20 +79,6 @@ if (this &&
 {
   ...
 }
-
-class Foo
-{
-public:
-  Foo()
-  : param_(""),
-    setting_(0)
-  {
-    ...
-  }
-private:
-  string param_;
-  int setting_;
-};
 ```
 
 Bad:
@@ -106,6 +91,50 @@ int main(int argc, char **argv) {
 if (this &&
     that ||
     both) {
+  ...
+}
+```
+
+- Use open braces rather than excessive indention, e.g. for distinguishing constructor code from constructor initializer lists
+
+OK:
+
+```c++
+ReturnType LongClassName::ReallyReallyReallyLongFunctionName(
+  Type par_name1,  // 2 space indent
+  Type par_name2,
+  Type par_name3)
+{
+  DoSomething();  // 2 space indent
+  ...
+}
+
+MyClass::MyClass(int var)
+: some_var_(var),
+  some_other_var_(var + 1)
+{
+  ...
+  DoSomething();
+  ...
+}
+```
+
+Bad, weird (the google way?):
+
+```c++
+ReturnType LongClassName::ReallyReallyReallyLongFunctionName(
+    Type par_name1,  // 4 space indent
+    Type par_name2,
+    Type par_name3) {
+  DoSomething();  // 2 space indent
+  ...
+}
+
+MyClass::MyClass(int var)
+    : some_var_(var),             // 4 space indent
+      some_other_var_(var + 1) {  // lined up
+  ...
+  DoSomething();
   ...
 }
 ```
