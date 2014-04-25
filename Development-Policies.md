@@ -139,13 +139,13 @@ MyClass::MyClass(int var)
 }
 ```
 
-Most of these styles can be checked with Google's `cpplint.py` (http://google-styleguide.googlecode.com/svn/trunk/cpplint/), though we may need to modify it slightly for our above changes. Editor integration:
+Most of these styles and restrictions can be checked with a combination of Google's [cpplint.py](http://google-styleguide.googlecode.com/svn/trunk/cpplint/) and [clang-format](http://clang.llvm.org/docs/ClangFormat.html), though we may need to modify them slightly for our above changes. Editor integration for `cpplint.py`:
 
 - vim: https://github.com/funorpain/vim-cpplint
 - emacs: http://google-styleguide.googlecode.com/svn/trunk/google-c-style.el
 - Sublime Text: https://sublime.wbond.net/packages/SublimeLinter-cpplint
 
-Editors should use a tool like [clang-format](http://clang.llvm.org/docs/ClangFormat.html) which can be configured to use preexisting styles:
+`clang-format` can be configured to use preexisting styles:
 
 http://clang.llvm.org/docs/ClangFormatStyleOptions.html#configurable-format-style-options
 
