@@ -21,7 +21,24 @@ Also where possible, packages should check style as part of their unit tests to 
 
 We will target C99.
 
-Style Guidelines TBD.
+We will use Python's PEP7 for our C style guide, with some modifications and additions:
+
+http://legacy.python.org/dev/peps/pep-0007/
+
+Some modifications and additions:
+
+- We will target C99, as we do not need to support C89 (as PEP7 recommends)
+ - rational: among other things it allows us to use both `//` and `/* */` style comments
+ - rational: C99 is pretty much ubiquitous now
+- C++ style `//` comments are allowed
+- Always place literals on the left hand side of comparison operators, e.g. `0 == ret` instead of `ret == 0`
+ - rational: `ret == 0` too easily turns into `ret = 0` by accident
+
+All of the following modifications only apply if we are not writing Python modules:
+
+- Do not use `Py_` as a prefix for everything
+ - Instead use a CamelCase version of the package name or other appropriate prefix
+- The stuff about documentation strings doesn't apply
 
 ### C++
 
