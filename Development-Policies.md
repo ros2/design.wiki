@@ -217,7 +217,13 @@ TBD
 
 ## Testing
 
-All packages should have some level of tests. Tests can be broken down into three main categories, System tests, Integration tests, and Unit tests. Unit tests should always be in the package which is being tested and should make use of tools like `Mock` to try and test narrow parts of the code base in constructed scenarios. Integration tests can test interactions between parts of the code or between parts of the code and the system. Like Unit tests, Integration tests should be in the package which is being tested and can add external dependencies which go beyond the normal build and run dependencies of the package, but that should be avoided if possible. Finally, System tests are designed to test end-to-end situations between packages and should be in their own packages to avoid bloating or coupling packages and to avoid circular dependencies.
+All packages should have some level of tests. Tests can be broken down into three main categories, System tests, Integration tests, and Unit tests.
+
+Unit tests should always be in the package which is being tested and should make use of tools like `Mock` to try and test narrow parts of the code base in constructed scenarios.
+
+Integration tests can test interactions between parts of the code or between parts of the code and the system. Like Unit tests, Integration tests should be in the package which is being tested and can add external dependencies which go beyond the normal build and run dependencies of the package, but that should be avoided if possible.
+
+System tests are designed to test end-to-end situations between packages and should be in their own packages to avoid bloating or coupling packages and to avoid circular dependencies.
 
 All packages should have some unit tests and possibly integration tests, but the degree to which they should have them is based on the package's category (described later).
 
