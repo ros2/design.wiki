@@ -27,20 +27,71 @@ Style Guidelines TBD.
 
 We will target C++11, using new built-in C++11 features over Boost equivalents where ever possible.
 
-We will use the Google C++ Style Guide:
+We will use the Google C++ Style Guide, with some modifications:
 
 http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml
 
+- Use /* */ comments for _documentation_ purposes and // style comments for notes and general comments
+ - Class and Function comments should use /* */ style comments
+ - Descriptions of how the code works or notes within classes and functions should use // style comments
+- Prefer `char *c;` to `char* c;` because of this scenario `char* c, *d, *e;`
+- `?`Do not put 1 space before `public:`, `private:`, or `protected:`, it is more consistent for all indentions to be a multiple of 2
+ - rational: most editors don't like indentions which are not a multiple of the (soft) tab size
+ - Use zero spaces before `public:`, `private:`, or `protected:`, or 2 spaces
+ - If you use 2 spaces before, indent other class statements by 2 additional spaces
+ - Prefer zero spaces, i.e. `public:`, `private:`, or `protected:` in the same column as the class
+- Never add whitespace to nested templates
+ - Prefer `set<list<string>>` (C++11 feature) to `set<list<string> >` or `set< list<string> >`
+- Use open braces for `function`, `class`, and `struct` definitions, but allow cuddle braces on `if`, `else`, `while`, `for`, etc...
+ - Open braces are allowed with all blocks and encouraged if the statement before the opening brace is multiline
+ - Use open braces rather than excessive indention, e.g. for distinguishing constructor code from constructor initializer lists
+
+This is OK:
+
+```c++
+int main(int argc, char **argv)
+{
+  if (condition) {
+    return 0;
+  } else {
+    return 1;
+  }
+}
+
+if (this &&
+    that ||
+    both)
+{
+  ...
+}
+
+class Foo
+{
+public:
+  Foo()
+  : param_(""),
+    setting_(0)
+  {
+    ...
+  }
+private:
+  string param_;
+  int setting_;
+};
 ```
-Consider others?
 
-Available clang-format styles:
+Bad:
 
-- `LLVM` A style complying with the [LLVM coding standards](http://llvm.org/docs/CodingStandards.html)
-- `Google` A style complying with [Google’s C++ style guide](http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml)
-- `Chromium` A style complying with [Chromium’s style guide](http://www.chromium.org/developers/coding-style)
-- `Mozilla` A style complying with [Mozilla’s style guide](https://developer.mozilla.org/en-US/docs/Developer_Guide/Coding_Style)
-- `WebKit` A style complying with [WebKit’s style guide](http://www.webkit.org/coding/coding-style.html)
+```c++
+int main(int argc, char **argv) {
+  return 0;
+}
+
+if (this &&
+    that ||
+    both) {
+  ...
+}
 ```
 
 Editors should use a tool like [clang-format](http://clang.llvm.org/docs/ClangFormat.html) which can be configured to use preexisting styles:
