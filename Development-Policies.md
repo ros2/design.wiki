@@ -175,7 +175,7 @@ And can be integrated into many existing editors:
 
 ### Python
 
-We will target Python 3 for our development with the intention of writing pure Python code in a Python 2.7 compatible way if possible.
+We will target Python 3 for our development.
 
 We will use the PEP8 guidelines for code format:
 
