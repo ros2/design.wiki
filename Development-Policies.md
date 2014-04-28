@@ -57,7 +57,7 @@ http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml
 - Exceptions are allowed
  - rationale: this is a new code base, so the legacy argument doesn't apply to us
  - rationale: for user facing API's it is more idiomatic C++ to have exceptions
- - Exceptions in constructors and destructors should be explicitly avoided
+ - Exceptions in destructors should be explicitly avoided
 - We should consider avoiding Exceptions if we intend to wrap the resulting API in C
  - rationale: it will make it easier to wrap in C
  - rationale: most of our dependencies in code we intend to wrap in C do not use exceptions anyways
