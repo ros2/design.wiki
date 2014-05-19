@@ -209,11 +209,16 @@ http://www.jshint.com/install/
 
 ### CMake
 
-We will target CMake 2.8.12.2 `I guess?`.
+We will target CMake 2.8.12.2.
 
 Since there is not an existing CMake style guide we will define our own:
 
-TBD
+- Use lowercase keywords (functions and macros)
+- Use empty `else()` and `end...()` commands
+- No whitespace before `(`'s
+- Use two spaces of indention, do not use tabs
+- Prefer functions with `set(PARENT_SCOPE)` to macros
+- When using macros prefix local variables with `_` or a reasonable prefix
 
 ## Testing
 
