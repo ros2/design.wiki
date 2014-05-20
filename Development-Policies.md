@@ -330,8 +330,7 @@ Requirements to be considered a 'Level 1' package:
 
 The change control process requires all changes, regardless of trivialness, must go through a pull request. This is to ensure a complete memoranda of changes to the code base. In order for a pull request to get merged:
 
-- Changes must be reviewed once by the proposers describing the changes to a reviewer
-- Changes must be reviewed independently by one reviewer
+- Changes must be reviewed by two reviewers
 - Commits must be concise and descriptive
 - All automated tests must be run in CI on all applicable platforms (Windows, versions of Linux, OS X, ARM)
 - Code coverage must stay at 100 percent
