@@ -68,7 +68,7 @@ http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml
  - rationale: `/* */` style comments are recommended for Doxygen and Sphinx in C/C++
  - rationale: mixing `/* */` and `//` is convenient for block commenting out code which contains comments
  - Descriptions of how the code works or notes within classes and functions should use `//` style comments
-- Prefer `char *c;` to `char* c;` because of this scenario `char* c, *d, *e;`
+- Prefer `char * c;` to `char* c;` or `char *c;` because of this scenario `char* c, *d, *e;`
 - Do not put 1 space before `public:`, `private:`, or `protected:`, it is more consistent for all indentions to be a multiple of 2
  - rationale: most editors don't like indentions which are not a multiple of the (soft) tab size
  - Use zero spaces before `public:`, `private:`, or `protected:`, or 2 spaces
