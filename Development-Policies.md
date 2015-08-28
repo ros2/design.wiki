@@ -1,7 +1,9 @@
-These policies define the standards to which we are developing ROS 2.
+# ROS 2 Developer Guide
+
+This page defines the practices and policies we employ when developing ROS 2.
 
 ##### Table of Contents
-- [Background](#common-policies)
+- [Common Practices](#common-practices)
 - [Language Versions and Code Format](#language-versions-and-code-format)
   - [C](#c)
   - [C++](#c++)
@@ -12,12 +14,36 @@ These policies define the standards to which we are developing ROS 2.
 - [Versioning](#versioning)
 - [Documentation](#documentation)
 
-# Common Policies
+## Common Practices
+Some practices are common to all ROS 2 development:
 
-Some of the Development Policies are common to all packages.
+## Issues
+When filling an issue please make sure to:
+
+* Include enough information for another person to understand the issue.
+* In case of a bug consider to provide a [short, self contained, correct (compilable), example](http://sscce.org/).
+
+## Pull requests
+* A pull request should only focus on one change.
+  Separate changes should go into separate pull requests.
+* A patch should be minimal in size and avoid any kind of unnecessary changes.
+* Always run CI jobs for all platforms for every pull request and include links to jobs the pull request.
+  (If you don't have access to the Jenkins job someone will trigger the jobs for you.)
+* Before merging a pull request all changes should be squashed into a small number semantic commits to keep the history clear.
+
+## Process
+* The default branches (in most cases the master branches) must always build, pass all tests and compile without warnings.  Currently the Windows build has some warnings which we aim to get down to zero over time.  If at any time that is not the case it is the top priority to restore a working condition.
+* Always build with tests enabled.
+* Always run tests locally after changes and before proposing them in a pull request.
+* Always run trigger CI jobs for all platforms for every pull request and include links to jobs the pull request.
+
+## Programming conventions
+* Defensive programming: ensure that assumptions are hold as early as possible.  E.g. check every return code and make sure to least throw an exception until the case is handled more gracefully.
+* All error messages must be directed to `stderr`.
+* Avoid using direct streaming (`<<`) to `stdout` / `stderr` to prevent interleaving between multiple threads.
+* Declare variables in the narrowest scope possible.
 
 ## Language Versions and Code Format
-
 In order to achieve a consistent looking product we will all follow externally (if possible) defined style guidelines for each language. For other things like package layout or documentation layout we will need to come up with our own guidelines, drawing on current, popular styles in use now.
 
 Additionally, where ever possible, developers should use integrated tools to allow them to check that these guidelines are followed in their editors. For example, everyone should have a PEP8 checker built into their editor to cut down on review iterations related to style.
@@ -318,12 +344,12 @@ The filesystem layout of packages should follow the same conventions in order to
 
 TBD
 
-# Package Categories
+## Package Categories
 *(Planned; not yet used)*
 
 The policies will apply differently to packages depending on their categorization. The categories are meant to give some expectation as to the quality of a package and allows us to be more strict or compliant with some packages and less so with others.
 
-## (Level 1)
+### (Level 1)
 
 This category should be used for packages which are required for a reasonable ROS system in a production environment. That is to say that after you remove development tools, build tools, and introspection tools, these packages are still left over as requirements for a basic ROS system to run. However, just because you can conceive a system which does not need a particular package does not mean that it shouldn't be called 'Level 1', in fact the opposite is true. If we can imagine that any reasonable production scenario where a package would be used in some essential function, then that package should be considered for this category. However, packages which we consider essential to getting a robot up and running quickly, but is a generic solution to the problem should probably not start out as 'Level 1'.
 
@@ -331,7 +357,7 @@ For Example, the packages which provide in-process communication, interprocess c
 
 Tools, like `rostopic`, generally do not fall into this category, but are not categorically excluded. For example, it may be the case the tool which launches and verifies a ROS graph (something like `roslaunch`) may need to be considered 'Level 1' for use in production systems.
 
-### Package Requirements
+#### Package Requirements
 
 Requirements to be considered a 'Level 1' package:
 
@@ -342,7 +368,7 @@ Requirements to be considered a 'Level 1' package:
 - Have system tests for any corner cases encountered during testing
 - Must be >= version 1.0.0
 
-### Change Control Process
+#### Change Control Process
 
 The change control process requires all changes, regardless of trivialness, must go through a pull request. This is to ensure a complete memoranda of changes to the code base. In order for a pull request to get merged:
 
@@ -352,14 +378,14 @@ The change control process requires all changes, regardless of trivialness, must
 - Code coverage must stay at 100 percent
 - Any changes which require updates to documentation must be made before merging
 
-## (Level 2)
+### (Level 2)
 
 These are packages which need to be solidly developed and might be used in production environments, but are not strictly required, or are commonly replaced by custom solutions. This can also include packages which are not yet up to 'Level 1' but intend to be in the future.
 
-## (Level 3)
+### (Level 3)
 
 These are packages which are useful for development purposes or introspection, but are not recommended for use in embedded products or mission critical scenarios. These packages are more lax on documentation, testing, and scope of public API's in order to make development time lower or foster addition of new features.
 
-## (Level 4)
+### (Level 4)
 
 These are demos, tutorials, or experiments. They don't have strict requirements, but are not excluded from having good documentation or tests. For example, this might be a tutorial package which is not intended for reuse but has excellent documentation because it serves primarily as an example to others.
