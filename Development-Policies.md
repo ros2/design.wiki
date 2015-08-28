@@ -1,5 +1,12 @@
 These policies define the standards to which we will develop the next generation ROS packages.
 
+##### Table of Contents
+- [Background](#common-policies)
+- [Language Versions and Code Format](#language-versions-and-code-format)
+  - [C](#c)
+  - [C++](#c++)
+  - [Python](#python)
+
 # Common Policies
 
 Some of the Development Policies are common to all packages.
