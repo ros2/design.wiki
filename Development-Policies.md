@@ -266,6 +266,7 @@ Another part of adhering to the Semantic Versioning guidelines is that every pac
 With respect to library versioning, we will version all libraries within a package together. This means that libraries inherit their version from the package. This keeps library and package versions from diverging and shares reasoning with the policy of releasing packages which share a repository together. If you need libraries to have different versions then consider splitting them into different packages.
 
 ## Documentation
+*(API docs are not yet being automatically generated)*
 
 All packages should have these documentation elements:
 
