@@ -3,7 +3,7 @@
 This page defines the practices and policies we employ when developing ROS 2.
 
 ##### Table of Contents
-- [Common Practices](#common-practices)
+- [General Practices](#general-practices)
 - [Language Versions and Code Format](#language-versions-and-code-format)
   - [C](#c)
   - [C++](#c++)
@@ -14,7 +14,7 @@ This page defines the practices and policies we employ when developing ROS 2.
 - [Versioning](#versioning)
 - [Documentation](#documentation)
 
-## Common Practices
+## General Practices
 Some practices are common to all ROS 2 development:
 
 ### Issues
