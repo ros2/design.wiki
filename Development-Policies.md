@@ -1,4 +1,4 @@
-These policies define the standards to which we will develop the next generation ROS packages.
+These policies define the standards to which we are developing ROS 2.
 
 ##### Table of Contents
 - [Background](#common-policies)
@@ -6,6 +6,11 @@ These policies define the standards to which we will develop the next generation
   - [C](#c)
   - [C++](#c++)
   - [Python](#python)
+  - [CMake](#cmake)
+  - [JavaScript](#javascript)
+- [Testing](#testing)
+- [Versioning](#versioning)
+- [Documentation](#documentation)
 
 # Common Policies
 
@@ -203,6 +208,7 @@ Integration with editors:
 - Sublime Text: https://sublime.wbond.net/packages/SublimeLinter-flake8
 
 ### Javascript
+*(Speculative, not yet used)*
 
 We will target Javascript 1.5, which seems to provide the best balance of support in browsers and languages (node.js) and new features.
 
@@ -311,6 +317,7 @@ The filesystem layout of packages should follow the same conventions in order to
 TBD
 
 # Package Categories
+*(Planned; not yet used)*
 
 The policies will apply differently to packages depending on their categorization. The categories are meant to give some expectation as to the quality of a package and allows us to be more strict or compliant with some packages and less so with others.
 
