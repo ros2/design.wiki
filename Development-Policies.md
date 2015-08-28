@@ -253,6 +253,7 @@ Some packages should have a mechanism setup to capture test coverage information
 statement or function coverage.
 
 ## Versioning
+*(Planned; not yet used)*
 
 We will use the Semantic Versioning guidelines for versioning:
 
