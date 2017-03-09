@@ -4,7 +4,7 @@
 
 ROS systems tend to be implemented as a **computational graph**, where there are graph **nodes** connected by **topics** and **services**. The graph which models the computational nodes with their topics and services can be different from the graph which represents the physical groupings and connections which implement the behavior modeled in the topics and services graph.
 
-For the purposes of this document, the graph which defines the computational nodes and how they are connected using topics and services will be referred to as the **computational graph**. The graph which models processes around nodes and physical layers between nodes will be referred to as the **data layer graph**. A **node** is any addressable participant in the **computational graph**.  Note that this definition  does not imply how nodes are organized into system processes; i.e., a node is neither necessarily a single process, nor does it necessarily share a process with other nodes.
+For the purposes of this document, the graph which defines the computational nodes and how they are connected using topics and services will be referred to as the **computational graph**. The graph which models processes around nodes and physical layers between nodes will be referred to as the **data layer graph**. A **node** is any addressable participant in the **computational graph**.  Note that this definition does not imply how nodes are organized into system processes; i.e., a node is neither necessarily a single process, nor does it necessarily share a process with other nodes.
 
 To demonstrate the difference between the **computational graph** and the **data layer graph**, consider the following:
 
@@ -20,7 +20,7 @@ For the purposes of this example, assume these computational nodes can optionall
 
 The above describes how the **computational graph** is organized from a conceptual point of view. The existence of a node, its host machine and host process are products of the graph's execution, which would be done by the user executing each in turn, or by a process management system. The topic publications and subscriptions are defined at runtime by the user code in each of the nodes, though for some use cases the topics might also have to be captured externally and statically.
 
-The above constraints do not at all describe the method by which messages over topics are delivered to various nodes of the graph; this delivery step determined by the **data layer graph**. It is the responsibility of some entity, or entities, to use the **computational graph** (and optionally the information about process and machine layout) to decide how the **data layer graph** should be implemented and then execute that implementation.
+The above constraints do not at all describe the method by which messages over topics are delivered to various nodes of the graph; this delivery step is determined by the **data layer graph**. It is the responsibility of some entity, or entities, to use the **computational graph** (and optionally the information about process and machine layout) to decide how the **data layer graph** should be implemented and then execute that implementation.
 
 In the current ROS system, each node reports its address and configuration to a master process which coordinates the graph. The master is responsible for maintaining the graph state and notifying nodes of relevant changes to the graph; e.g., when a new publisher of a topic to which a node subscribes is created. The nodes will then initiate connections to other nodes where appropriate, so in this sense the nodes are somewhat autonomous. One could argue that ROS should have multiple masters rather than sharing one master amongst multiple machines, or that there should be no master and all of the nodes should be completely autonomous. The point here is that there is no one-size fits all solution.  This paper will try to identify ways that these discovery and negotiation steps can be abstracted such that many different implementations may be supported.
 
@@ -38,7 +38,7 @@ It should be noted that at this point, this "map_to" call should fail if the nod
 
 Because the decisions about how to connect to the data layer are static, it also removes the possibility for dynamically creating publishers and subscribers on the fly because no entity will be watching for new publishers/subscribers and dynamically determining and executing data layer connections.
 
-Another point is that when nodes loose connection with each other on the data layer (temporary loss of network), the node implementation which calls "connect_to" would be responsible for issuing a new "connect_to" after the connection dies. This implies there should be away to introspect the node by polling it or by getting notifications about the state of the underlying connections which were created.
+Another point is that when nodes lose connection with each other on the data layer (temporary loss of network), the node implementation which calls "connect_to" would be responsible for issuing a new "connect_to" after the connection dies. This implies there should be a way to introspect the node by polling it or by getting notifications about the state of the underlying connections which were created.
 
 ### Statically Configured Graph
 
@@ -46,13 +46,13 @@ The next more complicated system is one where each node starts and waits for an 
 
 This adds the necessity for a node to provide an RPC interface for the "connect_to" and "map_to" functions.
 
-Like the previous use case, ideally someone should be monitoring the state of the connections, reactivating them if necessary. If the central authority has this responsibility then it should have some way of introspecting the state of these connections. This leads to a need for introspection of graph participants be available externally as well.
+Like the previous use case, ideally someone should be monitoring the state of the connections, reactivating them if necessary. If the central authority has this responsibility then it should have some way of introspecting the state of these connections. This leads to a need for introspection of graph participants to be available externally as well.
 
 The main evolution of required functionality for this system over the previous one is that graph participant's interfaces must be remotely accessible. The ability to remotely access the "connect_to" and "map_to" functions is a requirement, where as the ability to access the node's state remotely is only required when an external process is monitoring the connections that were established.
 
 ### A Fork in the Features
 
-This is were the system features matrix forks. There are two glaring limitations of the previous use cases:
+This is where the system features matrix forks. There are two glaring limitations of the previous use cases:
 
 - Nodes have no general way to notify the rest of the graph about events, events like:
  - node life cycle state changed
@@ -71,7 +71,7 @@ First this paper will look at how the system can be dynamically configured.
 
 ### Dynamically Configured Graph with Static Discovery
 
-One of the issues with the "Statically Configured Graph" system described above is that the topics and/or services each nodes provides or uses must be statically defined, either as part of the configuration for each node, or as part of the centralized authority's configuration. This does not allow for dynamically defined topic subscriptions and publications nor dynamically provided services.
+One of the issues with the "Statically Configured Graph" system described above is that the topics and/or services each node provides or uses must be statically defined, either as part of the configuration for each node, or as part of the centralized authority's configuration. This does not allow for dynamically defined topic subscriptions and publications nor dynamically provided services.
 
 In order to enable these type of flexible or dynamic node configurations, each node must provided an externally accessible function for getting the configuration of itself. This would allow a central authority to periodically check each node for new topic subscriptions or publications and/or new service providers and dynamically change the **data layer graph** layout to reflect these changes.
 
@@ -85,7 +85,7 @@ This begins to outline the need for a graph interface, which allows a user to ma
 
 With a graph interface anyone, either a graph participant or an observer, can monitor the state of the graph and potentially react to changes in the graph. This allows for scenarios like a long running central authority which can setup the graph initially, and restore any connections when necessary at runtime.
 
-Along with data layer events, comes the notion of liveliness. When a connection is terminated for some reason an event should be sent to the graph, but often the reason for a disconnect will be that one end of the connection has dropped off the graph unexpectedly and therefore an event is unlikely to reach the graph. For this reason, it makes sense to include liveliness into the system when data layer events are added. Liveliness is not required, but could be added to any system which has a notion of the graph interface and is able to send and receive messages to the graph, these messages would be some form of heartbeat.
+Along with data layer events comes the notion of liveliness. When a connection is terminated for some reason an event should be sent to the graph, but often the reason for a disconnect will be that one end of the connection has dropped off the graph unexpectedly and therefore an event is unlikely to reach the graph. For this reason, it makes sense to include liveliness into the system when data layer events are added. Liveliness is not required, but could be added to any system which has a notion of the graph interface and is able to send and receive messages to the graph, these messages would be some form of heartbeat.
 
 ### Dynamically Configured Graph with Data Layer Events and Static Discovery
 
